@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skin Routine Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>✨ Skin Routine Tracker</h1>
+
+<p>Your Daily Skincare Companion</p>
+
+</header>
+
+<section class="welcome">
+
+<h2>Good Morning 👋</h2>
+
+<p id="todayDate"></p>
+
+</section>
+
+<section class="progress-card">
+
+<h3>Today's Progress</h3>
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+<p id="progressText">0% Completed</p>
+
+</section>
+
+<section class="card">
+
+<h2>🌞 Morning Routine</h2>
+
+<label>
+<input type="checkbox" class="task">
+Face Wash
+</label>
+
+<label>
+<input type="checkbox" class="task">
+Vitamin C Serum
+</label>
+
+<label>
+<input type="checkbox" class="task">
+Moisturizer
+</label>
+
+<label>
+<input type="checkbox" class="task">
+Sunscreen SPF 50
+</label>
+
+</section>
+
+<section class="card">
+
+<h2>🌙 Night Routine</h2>
+
+<label>
+<input type="checkbox" class="task">
+Face Wash
+</label>
+
+<label>
+<input type="checkbox" class="task">
+Niacinamide Serum
+</label>
+
+<label>
+<input type="checkbox" class="task">
+Moisturizer
+</label>
+
+<label>
+<input type="checkbox" class="task">
+Sleep Before 11 PM
+</label>
+
+</section>
+
+<section class="card">
+
+<h2>💧 Water Tracker</h2>
+
+<h1 id="waterCount">0 Glass</h1>
+
+<button id="addWater">
++ Add Water
+</button>
+
+</section>
+
+<section class="card">
+
+<h2>🔥 Daily Streak</h2>
+
+<h1 id="streak">
+0 Days
+</h1>
+
+</section>
+
+<section class="card">
+
+<h2>🧴 Recommended Products</h2>
+
+<ul>
+
+<li>✔ Gentle Cleanser</li>
+
+<li>✔ Vitamin C Serum</li>
+
+<li>✔ Niacinamide Serum</li>
+
+<li>✔ Oil Free Moisturizer</li>
+
+<li>✔ SPF 50 Sunscreen</li>
+
+</ul>
+
+</section>
+
+<footer>
+
+<p>
+
+Made with ❤️ by Pankaj
+
+</p>
+
+</footer>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
+
+<style>
+/* ==========================================
+   SKIN ROUTINE TRACKER
+   STYLE.CSS (PART 1)
+========================================== */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#0f172a;
+
+color:white;
+
+min-height:100vh;
+
+padding:20px;
+
+}
+
+.container{
+
+max-width:500px;
+
+margin:auto;
+
+}
+
+/* ================= HEADER ================= */
+
+header{
+
+text-align:center;
+
+margin-bottom:25px;
+
+}
+
+header h1{
+
+font-size:32px;
+
+font-weight:700;
+
+color:#38bdf8;
+
+}
+
+header p{
+
+margin-top:8px;
+
+color:#94a3b8;
+
+font-size:15px;
+
+}
+
+/* ================= WELCOME ================= */
+
+.welcome{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+padding:20px;
+
+border-radius:20px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.welcome h2{
+
+font-size:24px;
+
+margin-bottom:6px;
+
+}
+
+#todayDate{
+
+color:#cbd5e1;
+
+}
+
+/* ================= CARD ================= */
+
+.card{
+
+background:rgba(255,255,255,.05);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+padding:20px;
+
+border-radius:20px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.30);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-4px);
+
+}
+
+.card h2{
+
+font-size:21px;
+
+margin-bottom:15px;
+
+color:#38bdf8;
+
+}
+
+/* ================= LABEL ================= */
+
+label{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin-bottom:15px;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+input[type=checkbox]{
+
+width:22px;
+
+height:22px;
+
+accent-color:#38bdf8;
+
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-card{
+
+background:linear-gradient(135deg,#2563eb,#0ea5e9);
+
+padding:22px;
+
+border-radius:22px;
+
+margin-bottom:20px;
+
+box-shadow:0 10px 35px rgba(37,99,235,.45);
+
+}
+
+.progress-card h3{
+
+margin-bottom:15px;
+
+}
+
+.progress{
+
+width:100%;
+
+height:16px;
+
+background:rgba(255,255,255,.25);
+
+border-radius:50px;
+
+overflow:hidden;
+
+}
+
+#progressBar{
+
+height:100%;
+
+width:0%;
+
+background:white;
+
+border-radius:50px;
+
+transition:.5s;
+
+}
+
+#progressText{
+
+margin-top:10px;
+
+font-size:15px;
+
+}
+
+/* ================= WATER ================= */
+
+#waterCount{
+
+font-size:42px;
+
+text-align:center;
+
+margin:18px 0;
+
+font-weight:700;
+
+color:#22d3ee;
+
+}
+
+#addWater{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:16px;
+
+font-size:17px;
+
+font-weight:600;
+
+background:#22c55e;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#addWater:hover{
+
+transform:scale(1.03);
+
+}
+
+/* ================= STREAK ================= */
+
+#streak{
+
+text-align:center;
+
+font-size:40px;
+
+color:#f59e0b;
+
+margin-top:10px;
+
+}
+
+/* ================= PRODUCTS ================= */
+
+.card ul{
+
+list-style:none;
+
+}
+
+.card ul li{
+
+padding:12px;
+
+margin-bottom:10px;
+
+background:rgba(255,255,255,.05);
+
+border-radius:12px;
+
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+text-align:center;
+
+padding:25px 0;
+
+color:#94a3b8;
+
+font-size:14px;
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:500px){
+
+body{
+
+padding:15px;
+
+}
+
+header h1{
+
+font-size:28px;
+
+}
+
+.card{
+
+padding:18px;
+
+}
+
+}
+</style>
+
+<script>
+/* ======================================
+   SKIN ROUTINE TRACKER
+   app.js (Part 3A)
+====================================== */
+
+// Current Date
+const todayDate = document.getElementById("todayDate");
+
+const today = new Date();
+
+const options = {
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+};
+
+todayDate.innerHTML = today.toLocaleDateString("en-IN",options);
+
+
+// ============================
+// ALL TASKS
+// ============================
+
+const tasks = document.querySelectorAll(".task");
+
+const progressBar = document.getElementById("progressBar");
+
+const progressText = document.getElementById("progressText");
+
+
+// ============================
+// SAVE TASKS
+// ============================
+
+function saveTasks(){
+
+let taskStatus=[];
+
+tasks.forEach(task=>{
+
+taskStatus.push(task.checked);
+
+});
+
+localStorage.setItem("tasks",JSON.stringify(taskStatus));
+
+updateProgress();
+
+}
+
+
+// ============================
+// LOAD TASKS
+// ============================
+
+function loadTasks(){
+
+let savedTasks=JSON.parse(localStorage.getItem("tasks"));
+
+if(savedTasks){
+
+tasks.forEach((task,index)=>{
+
+task.checked=savedTasks[index];
+
+});
+
+}
+
+updateProgress();
+
+}
+
+
+// ============================
+// PROGRESS BAR
+// ============================
+
+function updateProgress(){
+
+let completed=0;
+
+tasks.forEach(task=>{
+
+if(task.checked){
+
+completed++;
+
+}
+
+});
+
+let percentage=(completed/tasks.length)*100;
+
+progressBar.style.width=percentage+"%";
+
+progressText.innerHTML=Math.round(percentage)+"% Completed";
+
+}
+
+
+// ============================
+// CLICK EVENTS
+// ============================
+
+tasks.forEach(task=>{
+
+task.addEventListener("change",saveTasks);
+
+});
+
+
+// ============================
+// FIRST LOAD
+// ============================
+
+loadTasks();
+
+
+// ===================================
+// WATER TRACKER
+// ===================================
+
+const waterBtn=document.getElementById("addWater");
+
+const waterCount=document.getElementById("waterCount");
+
+let water=Number(localStorage.getItem("water")) || 0;
+
+waterCount.innerHTML=water+" Glass";
+
+waterBtn.onclick=()=>{
+
+water++;
+
+localStorage.setItem("water",water);
+
+waterCount.innerHTML=water+" Glass";
+
+};
+
+
+// ===================================
+// RESET WATER EVERY NEW DAY
+// ===================================
+
+let lastDate=localStorage.getItem("lastDate");
+
+let currentDate=new Date().toDateString();
+
+if(lastDate!==currentDate){
+
+water=0;
+
+localStorage.setItem("water",0);
+
+waterCount.innerHTML="0 Glass";
+
+localStorage.setItem("lastDate",currentDate);
+
+}
+</script>
